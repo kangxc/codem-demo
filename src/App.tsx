@@ -122,8 +122,8 @@ export default function Home() {
   }, [demoRunning]);
 
   const visibleFeature = useMemo(
-    // BUG-01: 数组下标被额外加了 1
-    () => features[(activeFeature + 1) % features.length],
+    // 当前选中的能力
+    () => features[activeFeature % features.length],
     [activeFeature],
   );
 
