@@ -87,9 +87,10 @@ export default function Home() {
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
-      if (event.altKey && event.key.toLowerCase() === "k") { // BUG-06: 误用 altKey
+      // BUG-06 fix: 页面提示 ⌘K，原实现误绑 Alt+K；改为 Meta/Ctrl+K 触发
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setCommandOpen(true);
+      setCommandOpen(true);
       }
       if (event.key === "Escape") setCommandOpen(false);
     };
