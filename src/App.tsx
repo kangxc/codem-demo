@@ -134,9 +134,19 @@ export default function Home() {
   };
 
   const pauseDemo = () => {
-    // BUG-05: 暂停错误地执行了完整重置,进度与日志全部清零
+    if (demoRunning) {
+    // 运行中:仅暂停,保留当前进度与日志
     setDemoRunning(false);
-    setDemoPaused(false);
+    setDemoPaused(true);
+    return;
+  }
+    if (demoPaused) {
+      // 已暂停:从当前进度继续运行
+      setDemoRunning(true);
+      setDemoPaused(false);
+      return;
+    }
+    // 非运行且非暂停(READY/DONE):重置到初始状态
     setProgress(0);
     setDemoComplete(false);
   };
