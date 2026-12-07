@@ -153,8 +153,8 @@ export default function Home() {
   };
 
   const selectWorkflow = (index: number) => {
-    // BUG-08: 保存状态时错误地减 1
-    setActiveWorkflow(Math.max(index - 1, 0));
+    // BUG-08 修复：保存所点击步骤的真实 index，不做偏移
+    setActiveWorkflow(index);
   };
 
   const showNextStory = () => {
